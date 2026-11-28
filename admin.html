@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ht"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>HTEV — Panèl administrasyon</title>
+<style>
+:root{--bg:#f7f8fb;--s:#fff;--ink:#0f1a3a;--m:#55607a;--b:#0b2a8f;--r:#d21034;--l:#d9deea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1126;--s:#111a38;--ink:#eef1fa;--m:#a3aecb;--b:#7f9bff;--r:#ff5a77;--l:#26325a;color-scheme:dark}}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+.w{max-width:1000px;margin:0 auto}input,select,textarea,button{font:inherit;padding:9px;border:1px solid var(--l);border-radius:6px;background:var(--s);color:var(--ink)}
+button{background:var(--b);color:var(--bg);border:0;cursor:pointer;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.card{background:var(--s);border:1px solid var(--l);border-radius:8px;padding:14px;margin:10px 0}
+.m{color:var(--m);font-size:.9rem}.err{color:var(--r)}h1{font-size:1.5rem}h2{font-size:1.2rem}
+</style></head><body><div class="w">
+<h1>HTEV — Panèl administrasyon</h1>
+<div id="login"><div class="row"><input id="em" type="email" placeholder="Imel" autocomplete="username"><input id="pw" type="password" placeholder="Modpas" autocomplete="current-password"><button id="go">Konekte</button></div></div>
+<div id="app" hidden>
+<div class="row"><button id="out">Dekonekte</button><select id="fd"><option value="">Tout depatman</option></select><select id="fm"><option value="">Tout domèn</option></select><select id="fs"><option value="">Tout estati</option><option>nouveau</option><option>apwouve</option><option>refize</option><option>plis_enfo</option></select></div>
+<h2>Kandida <span id="cnt" class="m"></span></h2><div id="list"></div>
+<h2>Demann deba</h2><div id="debs"></div>
+</div><p id="msg" class="err" role="alert"></p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},msg=$("msg");
+if(!HTEV.url||!HTEV.key){msg.textContent="Konfigirasyon Supabase manke (config.js).";throw 0}
+var sb=supabase.createClient(HTEV.url,HTEV.key),cands=[];
+function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+$("go").onclick=async function(){msg.textContent="";var r=await sb.auth.signInWithPassword({email:$("em").value,password:$("pw").value});if(r.error)msg.textContent="Imel oswa modpas pa bon.";else start()};
+$("out").onclick=async function(){await sb.auth.signOut();location.reload()};
+["fd","fm","fs"].forEach(function(i){$(i).onchange=render});
+async function start(){
+  var r=await sb.from("candidats").select("*").order("created_at",{ascending:false});
+  if(r.error||!r.data){msg.textContent="Kont sa a pa otorize kòm administratè.";await sb.auth.signOut();return}
+  cands=r.data;$("login").hidden=true;$("app").hidden=false;
+  [["fd","departement"],["fm","domaine"]].forEach(function(p){var s=$(p[0]);[...new Set(cands.map(function(c){return c[p[1]]}))].sort().forEach(function(v){var o=el("option",v);o.value=v;s.appendChild(o)})});
+  render();debs();
+}
+function render(){
+  var d=$("fd").value,m=$("fm").value,s=$("fs").value,box=$("list");box.textContent="";
+  var rows=cands.filter(function(c){return(!d||c.departement===d)&&(!m||c.domaine===m)&&(!s||c.statut===s)});
+  $("cnt").textContent="("+rows.length+")";
+  rows.forEach(function(c){
+    var k=el("div",null,"card");
+    k.appendChild(el("b",c.nom+(c.mineur?" (minè)":"")));
+    k.appendChild(el("div",c.email+" · "+c.age+" an · "+c.departement+" / "+c.communaute,"m"));
+    k.appendChild(el("div","Domèn: "+c.domaine+" · "+new Date(c.created_at).toLocaleString(),"m"));
+    var row=el("div",null,"row"),st=el("select");["nouveau","apwouve","refize","plis_enfo"].forEach(function(v){var o=el("option",v);o.value=v;if(v===c.statut)o.selected=true;st.appendChild(o)});
+    var nt=el("textarea");nt.placeholder="Nòt entèn";nt.value=c.note_interne||"";nt.rows=2;nt.style.flex="1";
+    var b=el("button","Anrejistre");b.onclick=async function(){var r=await sb.from("candidats").update({statut:st.value,note_interne:nt.value||null}).eq("id",c.id);b.textContent=r.error?"Erè":"Fèt ✓";if(!r.error){c.statut=st.value;c.note_interne=nt.value}};
+    row.append(st,nt,b);k.appendChild(row);box.appendChild(k);
+  });
+}
+async function debs(){
+  var r=await sb.from("debats").select("*").order("created_at",{ascending:false}),box=$("debs");box.textContent="";
+  (r.data||[]).forEach(function(x){var k=el("div",null,"card");k.appendChild(el("b",x.sujet));k.appendChild(el("div",x.nom+" · "+x.email+" · "+new Date(x.dispo).toLocaleString()+" · "+x.statut,"m"));
+    ["apwouve","refize"].forEach(function(v){var b=el("button",v);b.style.marginRight="8px";b.onclick=async function(){await sb.from("debats").update({statut:v}).eq("id",x.id);debs()};k.appendChild(b)});box.appendChild(k)});
+}
+sb.auth.getSession().then(function(r){if(r.data.session)start()});
+</script></body></html>
