@@ -22,7 +22,7 @@ button{background:var(--b);color:var(--bg);border:0;cursor:pointer;font-weight:6
 <script>
 var $=function(i){return document.getElementById(i)},msg=$("msg");
 if(!HTEV.url||!HTEV.key){msg.textContent="Konfigirasyon Supabase manke (config.js).";throw 0}
-var sb=supabase.createClient(HTEV.url,HTEV.key),cands=[];
+var sb=supabase.createClient(HTEV.url,HTEV.key),cands=[],ivs={};
 function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 $("go").onclick=async function(){msg.textContent="";var r=await sb.auth.signInWithPassword({email:$("em").value,password:$("pw").value});if(r.error)msg.textContent="Imel oswa modpas pa bon.";else start()};
 $("out").onclick=async function(){await sb.auth.signOut();location.reload()};
@@ -30,7 +30,7 @@ $("out").onclick=async function(){await sb.auth.signOut();location.reload()};
 async function start(){
   var r=await sb.from("candidats").select("*").order("created_at",{ascending:false});
   if(r.error||!r.data){msg.textContent="Kont sa a pa otorize kòm administratè.";await sb.auth.signOut();return}
-  cands=r.data;$("login").hidden=true;$("app").hidden=false;
+  var ir=await sb.from("interviews").select("candidat_id,score,rapport,statut");ivs={};(ir.data||[]).forEach(function(x){ivs[x.candidat_id]=x});cands=r.data;$("login").hidden=true;$("app").hidden=false;
   [["fd","departement"],["fm","domaine"]].forEach(function(p){var s=$(p[0]);[...new Set(cands.map(function(c){return c[p[1]]}))].sort().forEach(function(v){var o=el("option",v);o.value=v;s.appendChild(o)})});
   render();debs();
 }
@@ -43,6 +43,8 @@ function render(){
     k.appendChild(el("b",c.nom+(c.mineur?" (minè)":"")));
     k.appendChild(el("div",c.email+" · "+c.age+" an · "+c.departement+" / "+c.communaute,"m"));
     k.appendChild(el("div","Domèn: "+c.domaine+" · "+new Date(c.created_at).toLocaleString(),"m"));
+    var v=ivs[c.id];k.appendChild(el("div",v&&v.statut==="fini"?"Nòt IA: "+v.score+"/100 · "+(c.categorie||""):"Entèvyou: "+(v?"pa fini":"pa kòmanse"),"m"));
+    if(v&&v.rapport){var dt=el("details"),sm=el("summary","Rapò IA (konfidansyèl)"),pre=el("pre",JSON.stringify(v.rapport,null,2));pre.style.whiteSpace="pre-wrap";dt.append(sm,pre);k.appendChild(dt)}
     var row=el("div",null,"row"),st=el("select");["nouveau","apwouve","refize","plis_enfo"].forEach(function(v){var o=el("option",v);o.value=v;if(v===c.statut)o.selected=true;st.appendChild(o)});
     var nt=el("textarea");nt.placeholder="Nòt entèn";nt.value=c.note_interne||"";nt.rows=2;nt.style.flex="1";
     var b=el("button","Anrejistre");b.onclick=async function(){var r=await sb.from("candidats").update({statut:st.value,note_interne:nt.value||null}).eq("id",c.id);b.textContent=r.error?"Erè":"Fèt ✓";if(!r.error){c.statut=st.value;c.note_interne=nt.value}};
@@ -52,7 +54,15 @@ function render(){
 async function debs(){
   var r=await sb.from("debats").select("*").order("created_at",{ascending:false}),box=$("debs");box.textContent="";
   (r.data||[]).forEach(function(x){var k=el("div",null,"card");k.appendChild(el("b",x.sujet));k.appendChild(el("div",x.nom+" · "+x.email+" · "+new Date(x.dispo).toLocaleString()+" · "+x.statut,"m"));
-    ["apwouve","refize"].forEach(function(v){var b=el("button",v);b.style.marginRight="8px";b.onclick=async function(){await sb.from("debats").update({statut:v}).eq("id",x.id);debs()};k.appendChild(b)});box.appendChild(k)});
+    if(x.meet_link){var a=el("a","Lyen Google Meet");a.href=x.meet_link;a.target="_blank";a.rel="noopener";k.appendChild(a)}
+    else if(x.statut!=="refize"){
+      var ap=el("button","Apwouve + kreye Meet");ap.style.marginRight="8px";ap.onclick=async function(){ap.disabled=true;ap.textContent="...";
+        var se=(await sb.auth.getSession()).data.session;
+        var rs=await fetch(HTEV.url+"/functions/v1/approve-debate",{method:"POST",headers:{"Content-Type":"application/json",apikey:HTEV.key,Authorization:"Bearer "+se.access_token},body:JSON.stringify({id:x.id})});
+        if(!rs.ok){ap.disabled=false;ap.textContent="Erè: eseye ankò";return}debs()};
+      var rf=el("button","refize");rf.onclick=async function(){await sb.from("debats").update({statut:"refize"}).eq("id",x.id);debs()};
+      k.append(ap,rf)}
+    box.appendChild(k)});
 }
 sb.auth.getSession().then(function(r){if(r.data.session)start()});
 </script></body></html>

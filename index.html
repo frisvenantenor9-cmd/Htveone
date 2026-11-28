@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="HAÏTI ÉVOLUTION (HTEV): mouvman jèn ayisyen ki pa afilye ak okenn pati politik. Enskri, pase entèvyou, patisipe nan EKO, rebwazman, agrikilti, deba ak devlopman nan tout 10 depatman yo.">
+<meta name="keywords" content="Haïti Évolution, HTEV, jèn Ayiti, mouvman jèn, rebwazman, agrikilti, deba, Ayiti">
+<meta property="og:type" content="website"><meta property="og:title" content="HAÏTI ÉVOLUTION (HTEV)">
+<meta property="og:description" content="Jèn yo òganize jodi a pou konstwi Ayiti demen. Pòtoprens pa sèlman Ayiti.">
+<meta property="og:locale" content="ht_HT"><meta name="theme-color" content="#0b2a8f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='50' fill='%230b2a8f'/%3E%3Crect y='50' width='100' height='50' fill='%23d21034'/%3E%3C/svg%3E">
+<title>HAÏTI ÉVOLUTION (HTEV)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fb;--surface:#fff;--ink:#0f1a3a;--muted:#55607a;--blue:#0b2a8f;--red:#d21034;--green:#1c7a4a;--line:#d9deea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1126;--surface:#111a38;--ink:#eef1fa;--muted:#a3aecb;--blue:#7f9bff;--red:#ff5a77;--green:#5fd193;--line:#26325a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1126;--surface:#111a38;--ink:#eef1fa;--muted:#a3aecb;--blue:#7f9bff;--red:#ff5a77;--green:#5fd193;--line:#26325a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:800}h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700}h3{font-size:1.15rem}
+a{color:var(--blue)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;gap:16px;align-items:center;overflow-x:auto;padding:12px 20px;max-width:1000px;margin:0 auto;white-space:nowrap}
+nav b{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;margin-right:auto}
+nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.flag{height:6px;background:linear-gradient(90deg,var(--blue) 50%,var(--red) 50%)}
+.hero{padding:56px 0 40px}
+.hero p{max-width:60ch;color:var(--muted);font-size:1.15rem}
+.btn{display:inline-block;border:0;border-radius:8px;padding:13px 22px;font:600 1rem "Source Sans 3",sans-serif;background:var(--blue);color:#fff;text-decoration:none;cursor:pointer}
+.btn.red{background:var(--red)}.btn.wa{background:#1a8f4d}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0a1126}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.dom{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:6px;padding:18px}
+.dom ul{margin:.4em 0 0;padding-left:1.1em;color:var(--muted)}
+.cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+form{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:14px}
+label{font-weight:600;display:grid;gap:5px;font-size:.95rem}
+input,select,textarea{font:inherit;padding:11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:5px}
+.msg{padding:12px;border-radius:6px;display:none;font-size:.95rem}
+.msg.ok{display:block;background:color-mix(in srgb,var(--green) 18%,transparent);border:1px solid var(--green)}
+.msg.err{display:block;background:color-mix(in srgb,var(--red) 15%,transparent);border:1px solid var(--red)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;padding-left:44px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--blue);color:var(--surface);display:grid;place-items:center;font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--surface)}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+.scroll{overflow-x:auto}
+footer{background:var(--surface);border-top:1px solid var(--line);padding:32px 0;color:var(--muted)}
+.small{font-size:.9rem;color:var(--muted)}
+#log{display:grid;gap:10px;margin:14px 0}.b{padding:12px 14px;border-radius:10px;max-width:90%;white-space:pre-wrap}
+.b.ia{background:var(--surface);border:1px solid var(--line)}.b.me{background:var(--blue);color:var(--surface);justify-self:end}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<header><nav>
+<b>HTEV</b><a href="#vizyon">Vizyon</a><a href="#domen">Domèn</a><a href="#enskripsyon">Enskripsyon</a><a href="#entevyou">Entèvyou</a><a href="#deba">Deba</a><a href="#kontak">Kontak</a>
+</nav></header>
+
+<main>
+<div class="wrap hero">
+<h1>HAÏTI ÉVOLUTION</h1>
+<p>Jèn yo òganize jodi a pou konstwi Ayiti demen. Mouvman jèn ki pa afilye ak okenn pati politik, san okenn objektif elektoral.</p>
+<div class="btns"><a class="btn red" href="#enskripsyon">Patisipe nan mouvman an</a><a class="btn wa" href="https://wa.me/18299126061" target="_blank" rel="noopener">KONTAKTE NOU SOU WHATSAPP</a></div>
+</div>
+
+<section id="vizyon"><div class="wrap">
+<h2>Vizyon ak misyon</h2>
+<div class="cols">
+<div><h3>Vizyon</h3><p>Pòtoprens pa sèlman Ayiti. Tout depatman, komin ak lokalite gen plas yo nan devlopman peyi a.</p></div>
+<div><h3>Misyon</h3><p>Òganize jèn yo, evalye kapasite yo, fòme yo epi konekte yo ak pwojè reyèl nan tout 10 depatman yo.</p></div>
+<div><h3>Anons ofisyèl</h3><p class="small">Pa gen anons pou kounye a. Direksyon HTEV pral pibliye yo isit la.</p></div>
+</div></div></section>
+
+<section id="domen"><div class="wrap">
+<h2>Depatman ak domèn patisipasyon</h2>
+<div class="grid">
+<div class="dom" style="--c:var(--green)"><h3>EKO HTEV</h3><ul><li>Resiklaj</li><li>Netwayaj plaj ak pak</li><li>Edikasyon anviwònmantal</li></ul></div>
+<div class="dom" style="--c:#4d9a2a"><h3>REBWAZMAN</h3><ul><li>Plante pyebwa</li><li>Pwoteje forè</li><li>Sansibilize popilasyon an</li></ul></div>
+<div class="dom" style="--c:#b8860b"><h3>AGRIKILTI</h3><ul><li>Pwodiksyon lokal</li><li>Sipò pou kiltivatè</li><li>Teknoloji agrikòl</li></ul></div>
+<div class="dom" style="--c:var(--blue)"><h3>EDIKASYON AK DEBA</h3><ul><li>Fòmasyon jèn yo</li><li>Òganizasyon deba</li><li>Pale an piblik</li></ul></div>
+<div class="dom" style="--c:var(--red)"><h3>ENFRASTRIKTI AK DEVLOPMAN</h3><ul><li>Bezwen kominote yo</li><li>Wout, lekòl, entènèt</li><li>Pwojè pou envestisè</li></ul></div>
+</div></div></section>
+
+<section id="enskripsyon"><div class="wrap cols">
+<div>
+<h2>Enskripsyon</h2>
+<p>Chwazi depatman ak domèn ou, ranpli fòm nan, epi pase entèvyou a. Enfòmasyon pèsonèl ou rete prive.</p>
+<ul class="steps">
+<li>Ranpli fòm enskripsyon an.</li><li>Pase entèvyou IA a.</li><li>Resevwa rezilta ou pa imel.</li><li>Direksyon HTEV egzamine dosye a epi pran desizyon final la.</li>
+</ul>
+</div>
+<form id="reg" novalidate>
+<label>Non konplè<input name="nom" required autocomplete="name"></label>
+<label>Imel<input name="email" type="email" required autocomplete="email"></label>
+<label>Laj ou<input name="age" type="number" min="10" max="99" required></label>
+<label>Depatman
+<select name="departement" required><option value="">Chwazi…</option>
+<option>Atibonit</option><option>Santral</option><option>Grandans</option><option>Nip</option><option>Nò</option><option>Nòdès</option><option>Nòdwès</option><option>Lwès</option><option>Sid</option><option>Sidès</option></select></label>
+<label>Komin / kominote<input name="communaute" required></label>
+<label>Domèn ou enterese
+<select name="domaine" required><option value="">Chwazi…</option><option>EKO HTEV</option><option>REBWAZMAN</option><option>AGRIKILTI</option><option>EDIKASYON AK DEBA</option><option>ENFRASTRIKTI AK DEVLOPMAN</option></select></label>
+<label class="chk"><input type="checkbox" name="consent" required> Mwen aksepte pou HTEV trete enfòmasyon mwen yo an konfidansyalite.</label>
+<label class="chk"><input type="checkbox" name="parent"> Mwen poko gen 18 an (yon pawen oswa responsab dwe konfime patisipasyon an).</label>
+<button class="btn" type="submit">Voye enskripsyon an</button>
+<div class="msg" id="regmsg" role="status"></div>
+</form>
+</div></section>
+
+<section id="entevyou"><div class="wrap">
+<h2>Entèvyou entèlijan</h2>
+<p>Yon IA poze w yon sèl kesyon alafwa, adapte kesyon yo ak domèn ou chwazi a, epi prepare yon rapò. Li pa diskrimine sou baz aksan, nasyonalite, sitiyasyon ekonomik oswa ti erè nan lang.</p>
+<div class="scroll"><table>
+<tr><th>Nòt</th><th>Oryantasyon</th></tr>
+<tr><td>100</td><td>Komite Nasyonal</td></tr>
+<tr><td>90–99</td><td>Komite Depatmantal</td></tr>
+<tr><td>80–89</td><td>Komite EKO</td></tr>
+<tr><td>70–79</td><td>Komite Kominotè</td></tr>
+<tr><td>0–69</td><td>Volontarya nan brigad yo</td></tr>
+</table></div>
+<p class="small">Nòt yo se yon gid sèlman. Se Direksyon HTEV ki pran desizyon final la.</p>
+<div id="chat" hidden><div id="log" aria-live="polite"></div>
+<form id="ans" novalidate><textarea id="txt" rows="3" maxlength="2000" required placeholder="Ekri repons ou isit la..."></textarea><button class="btn" id="send" type="submit">Voye repons</button></form></div>
+<div class="msg" id="ivmsg" role="status"></div>
+<p class="small">Entèvyou an kòmanse otomatikman apre enskripsyon an.</p>
+</div></section>
+
+<section id="deba"><div class="wrap cols">
+<div>
+<h2>Deba</h2>
+<p>Pwopoze yon sijè ak lè ou disponib. Direksyon an egzamine demann lan. Yon lyen Google Meet kreye sèlman apre apwobasyon li.</p>
+</div>
+<form id="deb" novalidate>
+<label>Non ou<input name="nom" required></label>
+<label>Imel<input name="email" type="email" required></label>
+<label>Sijè deba a<input name="sujet" required></label>
+<label>Dat ak lè ou disponib<input name="dispo" type="datetime-local" required></label>
+<button class="btn" type="submit">Pwopoze deba a</button>
+<div class="msg" id="debmsg" role="status"></div>
+</form>
+</div></section>
+
+<section id="kontak"><div class="wrap">
+<h2>Kontak ofisyèl</h2>
+<p>Telefòn ak WhatsApp: <a href="tel:+18299126061"><b>829 912 6061</b></a></p>
+<p>Poze kesyon sou enskripsyon, aktivite, deba ak fason pou patisipe.</p>
+<div class="btns"><a class="btn wa" href="https://wa.me/18299126061" target="_blank" rel="noopener">KONTAKTE NOU SOU WHATSAPP</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<b>HAÏTI ÉVOLUTION (HTEV)</b> — Jèn yo òganize jodi a pou konstwi Ayiti demen.<br>
+WhatsApp: <a href="https://wa.me/18299126061" target="_blank" rel="noopener">829 912 6061</a>
+</div></footer>
+
+<script src="config.js"></script>
+<script>
+var C=window.HTEV||{};
+function save(table,row){
+  return fetch(C.url+"/rest/v1/"+table,{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key,Authorization:"Bearer "+C.key,Prefer:"return=minimal"},body:JSON.stringify(row)})
+    .then(function(r){if(!r.ok)throw 0});
+}
+function wire(id,msgId,table,map){
+  var f=document.getElementById(id),m=document.getElementById(msgId);
+  f.addEventListener("submit",function(e){
+    e.preventDefault();m.className="msg";
+    if(!f.checkValidity()){f.reportValidity();m.className="msg err";m.textContent="Ranpli tout chan obligatwa yo kòrèkteman.";return;}
+    if(!C.url||!C.key){m.className="msg err";m.textContent="Baz done a poko konekte: anyen pa voye.";return;}
+    var d={};new FormData(f).forEach(function(v,k){d[k]=v});
+    save(table,map(d)).then(function(){m.className="msg ok";m.textContent="Mèsi! Demann ou anrejistre.";f.reset();})
+    .catch(function(){m.className="msg err";m.textContent="Erè nan voye demann lan. Eseye ankò oswa kontakte nou sou WhatsApp.";});
+  });
+}
+wire("deb","debmsg","debats",function(d){return{nom:d.nom.trim(),email:d.email.trim(),sujet:d.sujet.trim(),dispo:new Date(d.dispo).toISOString()};});
+
+function fn(name,body){return fetch(C.url+"/functions/v1/"+name,{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key,Authorization:"Bearer "+C.key},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+var token=null,log=document.getElementById("log"),iv=document.getElementById("ivmsg");
+function bub(t,c){var d=document.createElement("div");d.className="b "+c;d.textContent=t;log.appendChild(d);d.scrollIntoView({block:"nearest"})}
+function ask(a){var b=document.getElementById("send");b.disabled=true;iv.className="msg";
+ fn("interview",{token:token,answer:a}).then(function(j){
+  if(j.done){document.getElementById("ans").hidden=true;bub("Entèvyou an fini. Ou pral resevwa rezilta ou pa imel. Direksyon HTEV ap egzamine dosye w.","ia")}
+  else{bub(j.question,"ia");b.disabled=false;document.getElementById("txt").focus()}
+ }).catch(function(){b.disabled=false;iv.className="msg err";iv.textContent="Erè nan entèvyou a. Eseye ankò."})}
+var rf=document.getElementById("reg"),rm=document.getElementById("regmsg");
+rf.addEventListener("submit",function(e){e.preventDefault();rm.className="msg";
+ if(!rf.checkValidity()){rf.reportValidity();rm.className="msg err";rm.textContent="Ranpli tout chan obligatwa yo kòrèkteman.";return}
+ if(!C.url||!C.key){rm.className="msg err";rm.textContent="Baz done a poko konekte: anyen pa voye.";return}
+ var d={};new FormData(rf).forEach(function(v,k){d[k]=v});d.consent=d.consent==="on";d.parent=d.parent==="on";
+ fn("register",d).then(function(j){token=j.token;rm.className="msg ok";rm.textContent="Enskripsyon anrejistre. Entèvyou an kòmanse anba.";rf.reset();
+  document.getElementById("chat").hidden=false;document.getElementById("entevyou").scrollIntoView();ask(null)})
+ .catch(function(){rm.className="msg err";rm.textContent="Erè nan enskripsyon an. Eseye ankò oswa kontakte nou sou WhatsApp."})});
+document.getElementById("ans").addEventListener("submit",function(e){e.preventDefault();var t=document.getElementById("txt"),v=t.value.trim();if(!v)return;bub(v,"me");t.value="";ask(v)});
+</script>
+</body>
+</html>
